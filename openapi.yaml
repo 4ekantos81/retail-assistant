@@ -2,40 +2,13 @@ openapi: 3.1.0
 info:
   title: Retail Assistant API
   version: 1.0.0
-  description: API для геокодирования адресов и поиска магазинов конкурентов в радиусе.
 servers:
   - url: https://retail-assistant.4ekantos81.workers.dev
 paths:
-  /health:
-    get:
-      operationId: healthCheck
-      summary: Проверка работы сервиса
-      responses:
-        "200":
-          description: OK
-  /geocode:
-    get:
-      operationId: geocodeAddress
-      summary: Получить координаты адреса
-      parameters:
-        - name: address
-          in: query
-          required: true
-          schema:
-            type: string
-        - name: region
-          in: query
-          required: false
-          schema:
-            type: string
-            default: Россия
-      responses:
-        "200":
-          description: Координаты адреса
-  /distance:
+  /chat:
     post:
-      operationId: distanceBetweenAddresses
-      summary: Рассчитать расстояние между двумя адресами
+      operationId: askRetailAssistant
+      summary: Отправить сообщение Retail Assistant
       requestBody:
         required: true
         content:
@@ -43,63 +16,20 @@ paths:
             schema:
               type: object
               required:
-                - address_a
-                - address_b
+                - message
               properties:
-                address_a:
+                message:
                   type: string
-                address_b:
-                  type: string
-                region:
-                  type: string
-                  default: Россия
+                  description: Сообщение пользователя
       responses:
         "200":
-          description: Расстояние в метрах
-  /nearby:
-    post:
-      operationId: findNearbyMfStores
-      summary: Найти магазины МегаФон/Yota в радиусе от магазинов МТС
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - mts
-                - mf
-              properties:
-                radius_m:
-                  type: integer
-                  default: 500
-                region:
-                  type: string
-                  default: Россия
-                mts:
-                  type: array
-                  items:
-                    type: object
-                    required:
-                      - address
-                    properties:
-                      id:
-                        type: string
-                      address:
-                        type: string
-                mf:
-                  type: array
-                  items:
-                    type: object
-                    required:
-                      - code
-                      - address
-                    properties:
-                      code:
-                        type: string
-                        description: Значение из столбца E
-                      address:
-                        type: string
-      responses:
-        "200":
-          description: Значения для столбца C и список найденных совпадений
+          description: Ответ Retail Assistant
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  answer:
+                    type: string
