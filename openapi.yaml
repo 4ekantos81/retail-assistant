@@ -1,35 +1,33 @@
 openapi: 3.1.0
+
 info:
   title: Retail Assistant API
   version: 1.0.0
+
 servers:
   - url: https://retail-assistant.4ekantos81.workers.dev
+
 paths:
   /chat:
     post:
       operationId: askRetailAssistant
-      summary: Отправить сообщение Retail Assistant
+      summary: Chat
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required:
-                - message
               properties:
                 message:
                   type: string
-                  description: Сообщение пользователя
       responses:
         "200":
-          description: Ответ Retail Assistant
+          description: OK
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  ok:
-                    type: boolean
                   answer:
                     type: string
